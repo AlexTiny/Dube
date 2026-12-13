@@ -35,7 +35,16 @@ export const ANPC_URL = 'https://anpc.ro/'
  *   { days: 'Sâmbătă', hours: '09:00 – 13:00', schema: 'Sa 09:00-13:00' },
  * ]
  */
-export const OPENING_HOURS = []
+export const OPENING_HOURS = [
+  {
+    days: 'Luni – Vineri',
+    hours: '09:00 – 17:00',
+    schema: 'Mo-Fr 09:00-17:00',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '09:00',
+    closes: '17:00',
+  },
+]
 
 /*
  * Adresa publică a site-ului. Se setează cu VITE_SITE_URL în .env

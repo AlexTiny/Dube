@@ -64,6 +64,30 @@ export default function AdminVehicleForm({ vehicle, onCancel, onSaved }) {
   const [saving, setSaving] = useState(false)
   const [progress, setProgress] = useState('')
   const [error, setError] = useState('')
+  // Seria CIV: stocată separat, vizibilă doar adminilor (nu apare pe site)
+  const [civ, setCiv] = useState('')
+  const [civLoaded, setCivLoaded] = useState(!vehicle)
+
+  useEffect(() => {
+    if (!vehicle) return undefined
+    let active = true
+
+    supabase
+      .from('vehicle_private')
+      .select('civ')
+      .eq('vehicle_id', vehicle.id)
+      .maybeSingle()
+      .then(({ data, error: loadError }) => {
+        if (!active) return
+        if (loadError) console.error(loadError)
+        setCiv(data?.civ || '')
+        setCivLoaded(true)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [vehicle])
 
   const previews = useMemo(() => files.map((file) => ({ file, url: URL.createObjectURL(file) })), [files])
 
@@ -144,6 +168,13 @@ export default function AdminVehicleForm({ vehicle, onCancel, onSaved }) {
         savedVehicle = data
       }
 
+      if (civLoaded) {
+        const { error: civError } = await supabase
+          .from('vehicle_private')
+          .upsert({ vehicle_id: savedVehicle.id, civ: civ.trim().toUpperCase() || null, updated_at: new Date().toISOString() })
+        if (civError) throw civError
+      }
+
       const uploadedUrls = []
 
       for (let index = 0; index < files.length; index += 1) {
@@ -197,7 +228,17 @@ export default function AdminVehicleForm({ vehicle, onCancel, onSaved }) {
           <AdminField label="VIN" value={form.vin} onChange={(value) => updateField('vin', value.toUpperCase())} placeholder="WV1..." />
           <AdminField label="Marcă *" value={form.brand} onChange={(value) => updateField('brand', value)} />
           <AdminField label="Model *" value={form.model} onChange={(value) => updateField('model', value)} />
+          <label className="adminField">
+            <span>Serie CIV — doar în Admin, nu apare pe site</span>
+            <input
+              value={civ}
+              placeholder={civLoaded ? 'ex. M710372' : 'Se încarcă...'}
+              disabled={!civLoaded}
+              onChange={(e) => setCiv(e.target.value.toUpperCase())}
+            />
+          </label>
         </div>
+        <p className="adminHint">Nu scrie seria CIV în descriere: descrierea este publică.</p>
       </div>
 
       <div className="formSection">
@@ -262,7 +303,7 @@ export default function AdminVehicleForm({ vehicle, onCancel, onSaved }) {
 
         <label className="uploadBox">
           <strong>+ Adaugă fotografii reale</strong>
-          <span>Pozele sunt micșorate automat înainte de încărcare, ca site-ul să se deschidă repede.</span>
+          <span>Pozele sunt micșorate automat și primesc semnătura „CAT Courier Auto” în colț, ca să nu poată fi refolosite de alții.</span>
           <input
             type="file"
             accept="image/*"

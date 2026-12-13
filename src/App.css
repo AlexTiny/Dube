@@ -853,6 +853,15 @@ section[id] {
   background: linear-gradient(180deg, #f3f5f8, #e6eaef);
 }
 
+.imageWrap > img,
+.galleryImage,
+.thumb img,
+.lightboxInner > img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
 .imageWrap > img {
   width: 100%;
   height: 100%;
@@ -1291,6 +1300,69 @@ section[id] {
 .locationCard p {
   margin: 14px 0 0;
   color: var(--on-dark-muted);
+}
+
+.faqSection {
+  width: var(--container);
+  margin: 80px auto;
+  max-width: 900px;
+}
+
+.faqSection h2 {
+  margin: 10px 0 22px;
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.faqList {
+  display: grid;
+  gap: 8px;
+}
+
+.faqItem {
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.faqItem summary {
+  min-height: 56px;
+  padding: 16px 52px 16px 20px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faqItem summary::-webkit-details-marker {
+  display: none;
+}
+
+.faqItem summary::after {
+  content: "+";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--orange-text);
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.faqItem[open] summary::after {
+  content: "–";
+}
+
+.faqItem p {
+  margin: 0;
+  padding: 0 20px 18px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
 }
 
 .legalHomeNotice {
@@ -1964,7 +2036,27 @@ section[id] {
   grid-column: 1 / -1;
   padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   font-size: 13px;
+}
+
+.footerBottom p {
+  margin: 0;
+}
+
+.footerAdminLink {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+  font-weight: 700;
 }
 
 /* =========================================================
@@ -2314,6 +2406,7 @@ section[id] {
   .favoritesPage,
   .legalPage,
   .notFound,
+  .faqSection,
   .aboutPremium,
   .locationSection,
   .legalHomeNotice {

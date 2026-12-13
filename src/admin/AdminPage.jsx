@@ -137,13 +137,17 @@ function AdminDashboard({ session, onStockChanged }) {
   const [reloadKey, setReloadKey] = useState(0)
 
   const fetchVehicles = useCallback(async () => {
-    const { data, error: loadError } = await supabase
-      .from('vehicles')
-      .select('*')
-      .order('sort_order', { ascending: true })
-      .order('created_at', { ascending: false })
+    const [{ data, error: loadError }, { data: privateRows }] = await Promise.all([
+      supabase
+        .from('vehicles')
+        .select('*')
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: false }),
+      supabase.from('vehicle_private').select('vehicle_id, civ'),
+    ])
 
-    return { data: data || [], error: loadError }
+    const civById = new Map((privateRows || []).map((row) => [row.vehicle_id, row.civ]))
+    return { data: (data || []).map((vehicle) => ({ ...vehicle, _civ: civById.get(vehicle.id) || '' })), error: loadError }
   }, [])
 
   useEffect(() => {
@@ -291,7 +295,9 @@ function AdminDashboard({ session, onStockChanged }) {
 
                 <strong>{vehicle.brand} {vehicle.model}</strong>
                 <span>{formatYear(vehicle)} · {formatKm(vehicle)} · {formatPrice(vehicle)}</span>
-                {vehicle.vin && <span>VIN: {vehicle.vin}</span>}
+                {(vehicle.vin || vehicle._civ) && (
+                  <span>{[vehicle.vin && `VIN: ${vehicle.vin}`, vehicle._civ && `CIV: ${vehicle._civ}`].filter(Boolean).join(' · ')}</span>
+                )}
               </div>
 
               <div className="adminVehicleActions">

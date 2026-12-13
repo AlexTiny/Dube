@@ -62,7 +62,7 @@ export function updateSeo(route, vehicle) {
   let description = DEFAULT_DESCRIPTION
   let image = `${SITE_URL}${OG_IMAGE_PATH}`
   let jsonLd = null
-  let robots = 'index, follow'
+  let robots = 'index, follow, max-image-preview:large, max-snippet:-1'
 
   if (route.page === 'vehicle' && vehicle) {
     title = vehicleTitle(vehicle)

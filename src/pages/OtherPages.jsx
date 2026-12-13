@@ -129,6 +129,10 @@ export function TermsPage() {
       <p>{COMPANY.legalName} nu oferă o garanție comercială suplimentară pentru vehiculele rulate, dacă nu este menționat expres altfel într-un anumit anunț sau document.</p>
       <p>Această mențiune nu înlătură și nu limitează drepturile legale privind conformitatea bunurilor care se aplică cumpărătorilor ce au calitatea de consumator, conform legislației în vigoare.</p>
 
+      <h2>Drepturi de autor</h2>
+      <p>Textele, fotografiile, logo-ul și structura site-ului aparțin {COMPANY.legalName}. Preluarea, copierea sau republicarea lor, integral sau parțial, inclusiv pe alte site-uri de anunțuri, este interzisă fără acordul nostru scris. Este permisă distribuirea linkurilor către anunțuri.</p>
+      <p>Colectarea automată a conținutului (scraping) și folosirea lui pentru antrenarea modelelor de inteligență artificială nu sunt permise. Asistenții AI și motoarele de căutare pot afișa informații despre anunțuri cu trimitere către acest site.</p>
+
       <h2>Vânzări către profesioniști</h2>
       <p>În cazul tranzacțiilor încheiate cu persoane juridice sau alți cumpărători care acționează în scop profesional, condițiile sunt stabilite în documentele contractuale.</p>
     </LegalLayout>

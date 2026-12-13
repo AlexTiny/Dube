@@ -36,6 +36,24 @@ async function loadBitmap(file) {
   })
 }
 
+/* Semnătură discretă în colțul din dreapta-jos: pozele copiate pe alte
+ * site-uri rămân marcate cu numele firmei. */
+function drawWatermark(context, width, height) {
+  const text = 'CAT Courier Auto · Călărași'
+  const fontSize = Math.max(14, Math.round(Math.min(width, height) * 0.032))
+  const padding = Math.round(fontSize * 0.9)
+
+  context.save()
+  context.font = `700 ${fontSize}px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`
+  context.textAlign = 'right'
+  context.textBaseline = 'bottom'
+  context.shadowColor = 'rgba(0, 0, 0, 0.55)'
+  context.shadowBlur = Math.round(fontSize * 0.35)
+  context.fillStyle = 'rgba(255, 255, 255, 0.82)'
+  context.fillText(text, width - padding, height - padding)
+  context.restore()
+}
+
 export async function resizeImage(file) {
   if (!file.type.startsWith('image/') || file.type === 'image/gif' || file.type === 'image/svg+xml') {
     return file
@@ -56,6 +74,7 @@ export async function resizeImage(file) {
     context.imageSmoothingQuality = 'high'
     context.drawImage(bitmap, 0, 0, targetWidth, targetHeight)
     bitmap.close?.()
+    drawWatermark(context, targetWidth, targetHeight)
 
     // WebP e suportat de toate browserele actuale; dacă nu, JPEG.
     let blob = await canvasToBlob(canvas, 'image/webp', QUALITY)
@@ -66,7 +85,7 @@ export async function resizeImage(file) {
       extension = 'jpg'
     }
 
-    if (!blob || blob.size >= file.size) return file
+    if (!blob) return file
 
     const baseName = (file.name || 'foto').replace(/\.[^.]+$/, '')
     return new File([blob], `${baseName}.${extension}`, { type: blob.type })

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { statusClass, vehicleAnalyticsData, vehicleName } from '../lib/format'
 import { trackInteraction } from '../analytics'
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon, ExpandIcon } from './Icons'
+import { protectedImageProps } from '../lib/imageProps'
 import { FavoriteButton, VehicleImage } from './VehicleCard'
 
 const SWIPE_THRESHOLD = 45
@@ -147,7 +148,7 @@ export default function Gallery({ vehicle, favorite, toggleFavorite }) {
               aria-label={`Fotografia ${index + 1} din ${count}`}
               aria-current={active === index ? 'true' : undefined}
             >
-              <img src={image} alt="" loading="lazy" decoding="async" />
+              <img src={image} alt="" loading="lazy" decoding="async" {...protectedImageProps} />
             </button>
           ))}
         </div>
@@ -166,7 +167,7 @@ export default function Gallery({ vehicle, favorite, toggleFavorite }) {
         >
           {lightboxOpen && (
             <div className="lightboxInner" {...(multiple ? swipe : {})}>
-              <img src={images[active] || images[0]} alt={`${name} - fotografia ${active + 1}`} decoding="async" />
+              <img src={images[active] || images[0]} alt={`${name} - fotografia ${active + 1}`} decoding="async" {...protectedImageProps} />
 
               <button type="button" className="lightboxClose" onClick={() => setLightboxOpen(false)} aria-label="Închide">
                 <CloseIcon size={24} />

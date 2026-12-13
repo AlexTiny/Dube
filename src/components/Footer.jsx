@@ -50,7 +50,11 @@ export default function Footer({ onCookieSettings, activeVehicle }) {
       </nav>
 
       <div className="footerBottom">
-        <span>© {new Date().getFullYear()} {COMPANY.legalName}</span>
+        <p>
+          © {new Date().getFullYear()} {COMPANY.legalName}. Toate drepturile rezervate. Textele și fotografiile
+          nu pot fi preluate fără acordul nostru scris.
+        </p>
+        <Link to="/admin" className="footerAdminLink">Admin</Link>
       </div>
     </footer>
   )

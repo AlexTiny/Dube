@@ -6,6 +6,7 @@ import {
   vehicleName,
   vehicleTypeLabel,
 } from '../lib/format'
+import { protectedImageProps } from '../lib/imageProps'
 import { vehiclePath } from '../lib/seoData'
 import { CarIcon, HeartIcon, VanIcon } from './Icons'
 import { Link } from './Links'
@@ -21,6 +22,7 @@ export function VehicleImage({ vehicle, src, className = '', priority = false, s
         decoding="async"
         fetchPriority={priority ? 'high' : 'auto'}
         sizes={sizes}
+        {...protectedImageProps}
       />
     )
   }

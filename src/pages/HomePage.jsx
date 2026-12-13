@@ -5,6 +5,7 @@ import { trackInteraction } from '../analytics'
 import { CheckIcon, ClockIcon, MapPinIcon } from '../components/Icons'
 import { PhoneLink, WhatsappLink } from '../components/Links'
 import StockNotice from '../components/StockNotice'
+import { faqItems } from '../lib/seoData'
 import { VehicleGrid, VehicleGridSkeleton } from '../components/VehicleCard'
 
 const TYPE_FILTERS = [
@@ -289,11 +290,12 @@ export default function HomePage({ vehicles, favorites, toggleFavorite, loading,
         <div className="aboutPremiumItems">
           <PremiumItem title="Informații clare">Preț, kilometraj, specificații și fotografii prezentate transparent.</PremiumItem>
           <PremiumItem title="Contact direct">Vorbești direct cu noi prin telefon sau WhatsApp, fără intermediari.</PremiumItem>
-          <PremiumItem title="Vizionare în Călărași">Vezi și testezi vehiculul în parcul nostru de pe Strada Varianta Nord nr. 12E.</PremiumItem>
+          <PremiumItem title="Vizionare în Călărași">Vezi vehiculul în parcul nostru de pe Strada Varianta Nord nr. 12E, de luni până vineri, 09:00 – 17:00.</PremiumItem>
         </div>
       </section>
 
       <LocationSection />
+      <FaqSection />
       <LegalHomeNotice />
       <ContactSection />
     </>
@@ -339,6 +341,23 @@ function LocationSection() {
         <strong>CAT Courier Auto</strong>
         <span>Autoturisme & Autoutilitare</span>
         <p>Varianta Nord nr. 12E<br />Călărași</p>
+      </div>
+    </section>
+  )
+}
+
+function FaqSection() {
+  return (
+    <section className="faqSection" id="intrebari" aria-labelledby="faq-title">
+      <span className="sectionLabel">ÎNTREBĂRI FRECVENTE</span>
+      <h2 id="faq-title">Ce ne întreabă clienții</h2>
+      <div className="faqList">
+        {faqItems().map((item) => (
+          <details key={item.question} className="faqItem">
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
       </div>
     </section>
   )

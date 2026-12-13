@@ -16,12 +16,22 @@ import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
   dealerJsonLd,
+  faqItems,
+  faqJsonLd,
   vehicleDescription,
   vehicleJsonLd,
   vehiclePath,
   vehicleTitle,
 } from '../src/lib/seoData.js'
 import { formatKm, formatPrice, formatYear, vehicleName } from '../src/lib/format.js'
+import {
+  ADDRESS,
+  OPENING_HOURS,
+  PHONE_PRIMARY_DISPLAY,
+  PHONE_SECONDARY_DISPLAY,
+  VAT_RATE,
+  WHATSAPP,
+} from '../src/lib/config.js'
 
 const root = process.cwd()
 const dist = path.join(root, 'dist')
@@ -118,11 +128,81 @@ function vehicleCardHtml(vehicle) {
   )}</li>`
 }
 
+const HOURS_TEXT = OPENING_HOURS.map((item) => `${item.days}: ${item.hours}`).join('; ')
+
+function contactHtml() {
+  return `<p>Adresă: ${escapeHtml(ADDRESS)}. Program: ${escapeHtml(HOURS_TEXT)}.<br />
+Telefon: <a href="tel:+40799600001">${PHONE_PRIMARY_DISPLAY}</a>, <a href="tel:+40740457856">${PHONE_SECONDARY_DISPLAY}</a>, WhatsApp: <a href="https://wa.me/${WHATSAPP}">${PHONE_PRIMARY_DISPLAY}</a></p>`
+}
+
 function homeContent(vehicles) {
   return `<div class="seoFallback"><h1>CAT Courier Auto — autoturisme și autoutilitare rulate în Călărași</h1>
 <p>${escapeHtml(DEFAULT_DESCRIPTION)}</p>
 ${vehicles.length ? `<h2>Vehicule disponibile</h2><ul>${vehicles.map(vehicleCardHtml).join('')}</ul>` : ''}
-<p>Telefon: <a href="tel:+40799600001">+40 799 600 001</a></p></div>`
+<h2>Întrebări frecvente</h2>
+${faqItems().map((item) => `<h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p>`).join('\n')}
+${contactHtml()}</div>`
+}
+
+function itemListJsonLd(vehicles) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Stoc CAT Courier Auto',
+    numberOfItems: vehicles.length,
+    itemListElement: vehicles.map((vehicle, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: `${SITE_URL}${vehiclePath(vehicle)}`,
+      name: `${vehicleName(vehicle)}${vehicle.year ? ` ${vehicle.year}` : ''}`,
+    })),
+  }
+}
+
+/* llms.txt: rezumat clar, în text simplu, pentru asistenții AI
+ * (ChatGPT, Claude, Perplexity etc.) care caută anunțuri auto. */
+function llmsTxt(vehicles) {
+  const available = vehicles.filter((vehicle) => vehicle.status !== 'Vândut')
+  const lines = [
+    '# CAT Courier Auto',
+    '',
+    `> Dealer de autoturisme și autoutilitare (dube) rulate din Călărași, România. ${available.length} vehicule disponibile. Prețuri fără TVA (+${VAT_RATE}%).`,
+    '',
+    `- Adresă: ${ADDRESS}`,
+    `- Program: ${HOURS_TEXT}`,
+    `- Telefon: ${PHONE_PRIMARY_DISPLAY}, ${PHONE_SECONDARY_DISPLAY}`,
+    `- WhatsApp: https://wa.me/${WHATSAPP}`,
+    `- Site: ${SITE_URL}/`,
+    '',
+    '## Vehicule disponibile',
+    '',
+    ...available.map((vehicle) => {
+      const details = [
+        vehicle.vehicle_type,
+        vehicle.year ? `an ${formatYear(vehicle)}` : null,
+        vehicle.km !== null && vehicle.km !== undefined ? formatKm(vehicle) : null,
+        vehicle.engine,
+        vehicle.power,
+        vehicle.fuel,
+        vehicle.gearbox,
+        formatPrice(vehicle),
+        vehicle.status,
+      ].filter(Boolean)
+      return `- [${vehicleName(vehicle)}${vehicle.year ? ` ${vehicle.year}` : ''}](${SITE_URL}${vehiclePath(vehicle)}): ${details.join(', ')}`
+    }),
+    '',
+    '## Întrebări frecvente',
+    '',
+    ...faqItems().flatMap((item) => [`### ${item.question}`, item.answer, '']),
+    '## Informații legale',
+    '',
+    `- [Termeni și condiții](${SITE_URL}/legal/termeni)`,
+    `- [Date companie](${SITE_URL}/legal/date-companie)`,
+    '',
+    'Conținutul și fotografiile aparțin CAT COURIER SRL. Asistenții AI pot cita și rezuma anunțurile cu link către site; copierea în alte site-uri de anunțuri și folosirea pentru antrenarea modelelor nu sunt permise.',
+    '',
+  ]
+  return lines.join('\n')
 }
 
 function vehicleContent(vehicle) {
@@ -147,7 +227,9 @@ function vehicleContent(vehicle) {
 <h1>${escapeHtml(vehicleName(vehicle))}</h1>${images}
 <dl>${specs.map(([label, value]) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd>`).join('')}</dl>
 ${vehicle.description ? `<p>${escapeHtml(vehicle.description)}</p>` : ''}
-<p>Telefon: <a href="tel:+40799600001">+40 799 600 001</a></p></div>`
+${(vehicle.features || []).length ? `<h2>Dotări</h2><ul>${vehicle.features.map((feature) => `<li>${escapeHtml(feature)}</li>`).join('')}</ul>` : ''}
+<p>Vehiculul poate fi văzut la CAT Courier Auto, Călărași.</p>
+${contactHtml()}</div>`
 }
 
 async function writePage(routePath, html) {
@@ -194,6 +276,8 @@ async function main() {
         url: `${SITE_URL}/`,
         inLanguage: 'ro-RO',
       },
+      faqJsonLd(),
+      ...(vehicles.length ? [itemListJsonLd(vehicles)] : []),
     ],
     content: homeContent(vehicles),
   })
@@ -232,6 +316,8 @@ async function main() {
     ...LEGAL_PAGES.map((page) => ({ loc: `${SITE_URL}${page.path}`, priority: '0.2' })),
   ]
   await writeFile(path.join(dist, 'sitemap.xml'), sitemapXml(entries))
+
+  await writeFile(path.join(dist, 'llms.txt'), llmsTxt(vehicles))
 
   const robotsPath = path.join(dist, 'robots.txt')
   const robots = await readFile(robotsPath, 'utf8')
