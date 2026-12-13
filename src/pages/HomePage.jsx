@@ -5,6 +5,8 @@ import { trackInteraction } from '../analytics'
 import { CheckIcon, ClockIcon, MapPinIcon } from '../components/Icons'
 import { PhoneLink, WhatsappLink } from '../components/Links'
 import StockNotice from '../components/StockNotice'
+import StockAlert from '../components/StockAlert'
+import { VerificationSection } from '../components/Verification'
 import { faqItems } from '../lib/seoData'
 import { VehicleGrid, VehicleGridSkeleton } from '../components/VehicleCard'
 
@@ -47,7 +49,7 @@ function sortVehicles(list, sortBy, bucket, seed) {
   })
 }
 
-export default function HomePage({ vehicles, favorites, toggleFavorite, loading, error, cachedAt, onRetry }) {
+export default function HomePage({ vehicles, favorites, toggleFavorite, loading, error, cachedAt, onRetry, compare }) {
   const [search, setSearch] = useState('')
   const [vehicleType, setVehicleType] = useState('Toate')
   const [brand, setBrand] = useState('Toate')
@@ -113,14 +115,22 @@ export default function HomePage({ vehicles, favorites, toggleFavorite, loading,
   const carsCount = vehicles.filter((vehicle) => vehicle.vehicle_type === 'Autoturism' && vehicle.status !== 'Vândut').length
   const vansCount = vehicles.filter((vehicle) => vehicle.vehicle_type === 'Autoutilitară' && vehicle.status !== 'Vândut').length
   const showCounts = !loading && vehicles.length > 0
+  // Fotografia din hero: primul vehicul disponibil cu poze
+  const featured = vehicles.find((vehicle) => vehicle.status !== 'Vândut' && vehicle.images?.length > 0)
   const showError = Boolean(error)
   const noData = !loading && vehicles.length === 0
 
   return (
     <>
       <section className="hero">
+        {featured ? (
+          <div className="heroPhoto" aria-hidden="true">
+            <img src={featured.images[0]} alt="" decoding="async" fetchPriority="high" draggable={false} />
+          </div>
+        ) : (
+          <img src="/icon-512.png" alt="" className="heroBrandMark" width="512" height="512" />
+        )}
         <div className="heroOverlay" />
-        <img src="/icon-512.png" alt="" className="heroBrandMark" width="512" height="512" />
 
         <div className="heroContent">
           <span className="heroEyebrow">CAT COURIER AUTO · CĂLĂRAȘI</span>
@@ -260,7 +270,7 @@ export default function HomePage({ vehicles, favorites, toggleFavorite, loading,
         {loading && vehicles.length === 0 ? (
           <VehicleGridSkeleton />
         ) : filtered.length > 0 ? (
-          <VehicleGrid vehicles={filtered} favorites={favorites} toggleFavorite={toggleFavorite} />
+          <VehicleGrid vehicles={filtered} favorites={favorites} toggleFavorite={toggleFavorite} compare={compare} />
         ) : !showError ? (
           <div className="emptyState">
             {noData ? (
@@ -272,12 +282,26 @@ export default function HomePage({ vehicles, favorites, toggleFavorite, loading,
             ) : (
               <>
                 <strong>Niciun vehicul nu corespunde filtrelor.</strong>
-                <p>Încearcă alte filtre sau întreabă-ne — poate avem ce cauți în curând.</p>
-                <button type="button" className="btn btnGhost" onClick={clearFilters}>Șterge filtrele</button>
+                <p>Încearcă alte filtre sau lasă-ne o cerere mai jos și te anunțăm când intră.</p>
+                <div className="notFoundActions">
+                  <button type="button" className="btn btnGhost" onClick={clearFilters}>Șterge filtrele</button>
+                  <a href="#alerta" className="btn btnPrimary">Anunță-mă când intră</a>
+                </div>
               </>
             )}
           </div>
         ) : null}
+      </section>
+
+      <VerificationSection />
+
+      <section className="alertSection" id="alerta" aria-labelledby="alerta-title">
+        <div className="alertIntro">
+          <span className="sectionLabel">ALERTĂ STOC NOU</span>
+          <h2 id="alerta-title">Nu găsești ce cauți?</h2>
+          <p>Spune-ne ce dubă sau mașină cauți și ce buget ai. Când intră în stoc un vehicul potrivit, te contactăm noi.</p>
+        </div>
+        <StockAlert />
       </section>
 
       <section className="aboutPremium" id="despre" aria-labelledby="despre-title">

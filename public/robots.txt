@@ -19,6 +19,7 @@ User-agent: MistralAI-User
 Allow: /
 Disallow: /admin
 Disallow: /favorite
+Disallow: /comparare
 
 # --- Antrenare AI și colectare în masă (interzis) ---
 User-agent: GPTBot
@@ -48,3 +49,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /favorite
+Disallow: /comparare

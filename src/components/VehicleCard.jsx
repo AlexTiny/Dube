@@ -10,6 +10,7 @@ import { protectedImageProps } from '../lib/imageProps'
 import { vehiclePath } from '../lib/seoData'
 import { CarIcon, HeartIcon, VanIcon } from './Icons'
 import { Link } from './Links'
+import { CompareButton } from './Compare'
 
 export function VehicleImage({ vehicle, src, className = '', priority = false, sizes }) {
   if (src) {
@@ -53,7 +54,7 @@ export function FavoriteButton({ vehicle, selected, onToggle, className = 'favor
   )
 }
 
-export function VehicleCard({ vehicle, favorite, toggleFavorite, priority }) {
+export function VehicleCard({ vehicle, favorite, toggleFavorite, priority, compare }) {
   const path = vehiclePath(vehicle)
   const cover = vehicle.images?.length > 0 ? vehicle.images[0] : null
 
@@ -93,11 +94,14 @@ export function VehicleCard({ vehicle, favorite, toggleFavorite, priority }) {
       </Link>
 
       <FavoriteButton vehicle={vehicle} selected={favorite} onToggle={toggleFavorite} />
+      {compare && (
+        <CompareButton vehicle={vehicle} selected={compare.ids.includes(vehicle.id)} onToggle={compare.toggle} className="compareToggle cardCompare" />
+      )}
     </article>
   )
 }
 
-export function VehicleGrid({ vehicles, favorites, toggleFavorite }) {
+export function VehicleGrid({ vehicles, favorites, toggleFavorite, compare }) {
   return (
     <div className="grid">
       {vehicles.map((vehicle, index) => (
@@ -107,6 +111,7 @@ export function VehicleGrid({ vehicles, favorites, toggleFavorite }) {
           favorite={favorites.includes(vehicle.id)}
           toggleFavorite={toggleFavorite}
           priority={index < 3}
+          compare={compare}
         />
       ))}
     </div>

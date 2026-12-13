@@ -16,7 +16,7 @@ export default function Footer({ onCookieSettings, activeVehicle }) {
   return (
     <footer className="footer">
       <div className="footerBrand">
-        <img src="/logo-header.webp" alt="CAT Courier" width="640" height="134" loading="lazy" decoding="async" />
+        <img src="/logo-header-light.webp" alt="CAT Courier" width="640" height="134" loading="lazy" decoding="async" />
         <strong>CAT Courier Auto</strong>
         <span>Autoturisme & Autoutilitare</span>
       </div>

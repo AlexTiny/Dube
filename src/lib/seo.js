@@ -46,6 +46,7 @@ function setPageJsonLd(data) {
 
 const PAGE_TITLES = {
   favorites: 'Vehicule favorite | CAT Courier Auto',
+  compare: 'Compară vehicule | CAT Courier Auto',
   privacy: 'Politica de confidențialitate | CAT Courier Auto',
   cookies: 'Politica de cookies | CAT Courier Auto',
   terms: 'Termeni și condiții | CAT Courier Auto',
@@ -73,7 +74,7 @@ export function updateSeo(route, vehicle) {
     title = PAGE_TITLES[route.page]
   }
 
-  if (route.page === 'admin' || route.page === 'favorites' || route.page === 'notFound') {
+  if (route.page === 'admin' || route.page === 'favorites' || route.page === 'compare' || route.page === 'notFound') {
     robots = 'noindex, nofollow'
   }
 
