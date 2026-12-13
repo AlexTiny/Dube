@@ -6,7 +6,7 @@ import { scrollBehavior } from './format'
  * indexa fiecare vehicul. Linkurile vechi cu # sunt redirecționate.
  */
 
-export function parsePath(pathname) {
+function parsePath(pathname) {
   const path = (pathname || '/').replace(/\/+$/, '') || '/'
 
   if (path.startsWith('/duba/')) {

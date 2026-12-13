@@ -5,7 +5,7 @@ export function formatNumber(value) {
   return Number(value).toLocaleString('ro-RO')
 }
 
-export function hasValue(value) {
+function hasValue(value) {
   return value !== null && value !== undefined && value !== ''
 }
 
@@ -14,7 +14,7 @@ export function formatKm(vehicle) {
   return `${formatNumber(vehicle.km)} km`
 }
 
-export function currencySymbol(vehicle) {
+function currencySymbol(vehicle) {
   return vehicle?.currency === 'RON' ? 'lei' : '€'
 }
 
@@ -97,7 +97,7 @@ export function getVisitorSeed() {
   }
 }
 
-export function hashString(value) {
+function hashString(value) {
   let hash = 2166136261
 
   for (let index = 0; index < value.length; index += 1) {
@@ -147,7 +147,7 @@ export function vehicleAnalyticsData(vehicle, location) {
   }
 }
 
-export function prefersReducedMotion() {
+function prefersReducedMotion() {
   try {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches
   } catch {
