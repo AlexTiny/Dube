@@ -9,7 +9,7 @@
     "build:spa": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "deploy": "npm run build && surge dist dube.surge.sh"
+    "deploy": "npm run build && surge dist dube.catcourier.ro && surge dist dube.surge.sh"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.2",

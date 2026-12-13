@@ -1,4 +1,4 @@
-# Publică automat site-ul pe https://dube.surge.sh
+# Publică automat site-ul pe https://dube.catcourier.ro (și pe vechea adresă dube.surge.sh)
 # - la fiecare modificare pe ramura main;
 # - în fiecare noapte, ca paginile pentru Google și llms.txt să conțină stocul actual;
 # - manual, din tab-ul Actions → „Publicare pe Surge” → Run workflow.
@@ -29,10 +29,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SURGE_DOMAIN: dube.surge.sh
+      SURGE_DOMAIN: dube.catcourier.ro
+      SURGE_OLD_DOMAIN: dube.surge.sh
       SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
       SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
-      VITE_SITE_URL: https://dube.surge.sh
+      VITE_SITE_URL: https://dube.catcourier.ro
       VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://whcodfnhxsannwzqojtf.supabase.co' }}
       # cheia publishable este publică prin design (apare oricum în codul site-ului)
       VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_Vwg0DjQX65V2ObzBmRvbXw_9W1hVBUA' }}
@@ -60,4 +61,6 @@ jobs:
 
       - name: Publică pe Surge
         working-directory: site
-        run: npx --yes surge@latest --project ./dist --domain "$SURGE_DOMAIN"
+        run: |
+          npx --yes surge@latest --project ./dist --domain "$SURGE_DOMAIN"
+          npx --yes surge@latest --project ./dist --domain "$SURGE_OLD_DOMAIN"

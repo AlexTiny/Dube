@@ -36,7 +36,7 @@ import {
 const root = process.cwd()
 const dist = path.join(root, 'dist')
 const env = loadEnv('production', root, '')
-const SITE_URL = (env.VITE_SITE_URL || 'https://dube.surge.sh').replace(/\/+$/, '')
+const SITE_URL = (env.VITE_SITE_URL || 'https://dube.catcourier.ro').replace(/\/+$/, '')
 const SUPABASE_URL = env.VITE_SUPABASE_URL
 const SUPABASE_KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY
 

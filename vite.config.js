@@ -6,7 +6,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
   // Valori implicite, ca %VITE_SITE_URL% din index.html să fie mereu completat.
-  process.env.VITE_SITE_URL = (env.VITE_SITE_URL || 'https://dube.surge.sh').replace(/\/+$/, '')
+  process.env.VITE_SITE_URL = (env.VITE_SITE_URL || 'https://dube.catcourier.ro').replace(/\/+$/, '')
   process.env.VITE_SUPABASE_URL = env.VITE_SUPABASE_URL || 'https://supabase.co'
 
   return {

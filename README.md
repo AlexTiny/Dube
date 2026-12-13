@@ -11,7 +11,7 @@ Fișier `.env` (nu se urcă pe GitHub):
 VITE_SUPABASE_URL=https://<proiect>.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 # Adresa publică a site-ului (pentru Google, sitemap, linkuri de distribuire)
-VITE_SITE_URL=https://dube.surge.sh
+VITE_SITE_URL=https://dube.catcourier.ro
 ```
 
 Când site-ul trece pe domeniul propriu, schimbă doar `VITE_SITE_URL` și refă build-ul.
@@ -22,7 +22,7 @@ Când site-ul trece pe domeniul propriu, schimbă doar `VITE_SITE_URL` și refă
 | --- | --- |
 | `npm run dev` | rulează local |
 | `npm run build` | build + pagini pentru fiecare vehicul, `sitemap.xml`, `200.html` |
-| `npm run deploy` | build și publicare pe Surge (`dube.surge.sh`) |
+| `npm run deploy` | build și publicare pe Surge (`dube.catcourier.ro` și vechea adresă `dube.surge.sh`) |
 | `npm run lint` | verificare cod |
 
 ## Publicare
@@ -31,11 +31,11 @@ Workflow-uri GitHub Actions (`.github/workflows/`):
 
 | Workflow | Ce face |
 | --- | --- |
-| `deploy-surge.yml` — „Publicare pe Surge” | publică pe dube.surge.sh la fiecare modificare pe `main` și în fiecare noapte; are nevoie de secretele `SURGE_LOGIN` și `SURGE_TOKEN` |
+| `deploy-surge.yml` — „Publicare pe Surge” | publică pe dube.catcourier.ro (și dube.surge.sh) la fiecare modificare pe `main` și în fiecare noapte; are nevoie de secretele `SURGE_LOGIN` și `SURGE_TOKEN` |
 | `publicare-cu-aprobare.yml` — „Publicare cu aprobare din browser” | publicare manuală fără cheie: aprobi un link Surge afișat în jurnal |
 | `supabase-keepalive.yml` | citește baza de date de 3 ori pe săptămână, ca Supabase să nu o pună pe pauză |
 
-Notă: pe adresele `*.surge.sh`, Surge ignoră `robots.txt`; regulile pentru roboți se aplică după trecerea pe domeniul propriu.
+Adresa principală este `https://dube.catcourier.ro` (CNAME `dube` → `geo.surge.world`, DNS only, în Cloudflare). Vechea adresă `dube.surge.sh` rămâne activă, cu trimitere (canonical) spre domeniul nou. Pe `*.surge.sh` Surge ignoră `robots.txt`; pe domeniul propriu se aplică.
 
 ## Structură
 
