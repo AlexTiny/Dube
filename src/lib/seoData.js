@@ -10,13 +10,15 @@ import {
   OPENING_HOURS,
   PHONE_PRIMARY,
   PHONE_SECONDARY,
+  SERVICE_AREAS,
+  SERVICE_AREAS_TEXT,
   VAT_RATE,
 } from './config.js'
 import { formatKm, formatPrice, formatYear, hasPrice, vehicleName } from './format.js'
 
-export const DEFAULT_TITLE = 'CAT Courier Auto | Autoturisme & Autoutilitare Călărași'
+export const DEFAULT_TITLE = 'Dube și autoutilitare second hand de vânzare în Călărași | CAT Courier Auto'
 export const DEFAULT_DESCRIPTION =
-  'CAT Courier Auto - autoturisme și autoutilitare rulate în Călărași. Vezi stocul disponibil, fotografii reale, prețuri și informații despre fiecare vehicul.'
+  'Dube și autoutilitare second hand de vânzare la CAT Courier Auto, Călărași: VW Transporter, Crafter, Ford Transit și altele, verificate înainte de vânzare. Pentru clienți din Călărași, București, Ilfov, Ialomița, Constanța, Giurgiu și toată România.'
 export const OG_IMAGE_PATH = '/og-image.jpg'
 
 export function vehiclePath(vehicle) {
@@ -25,7 +27,7 @@ export function vehiclePath(vehicle) {
 
 export function vehicleTitle(vehicle) {
   const year = vehicle.year ? ` ${vehicle.year}` : ''
-  return `${vehicleName(vehicle)}${year} | CAT Courier Auto Călărași`
+  return `${vehicleName(vehicle)}${year} de vânzare – Călărași | CAT Courier Auto`
 }
 
 export function vehicleDescription(vehicle) {
@@ -40,7 +42,7 @@ export function vehicleDescription(vehicle) {
     formatPrice(vehicle),
   ].filter(Boolean)
 
-  return `${parts.join(', ')}. Disponibil la CAT Courier Auto, Călărași. Sună sau scrie pe WhatsApp pentru vizionare.`.slice(0, 300)
+  return `${parts.join(', ')}. De vânzare la CAT Courier Auto, Călărași — pentru clienți din București, Ilfov, Ialomița, Constanța, Giurgiu și toată țara.`.slice(0, 300)
 }
 
 export function dealerJsonLd(siteUrl) {
@@ -80,11 +82,14 @@ export function dealerJsonLd(siteUrl) {
   }
 
   data.hasMap = MAP_URL
-  data.areaServed = ['Călărași', 'România']
+  data.areaServed = [
+    ...SERVICE_AREAS.map((area) => ({ '@type': area.type, name: area.name })),
+    { '@type': 'Country', name: 'România' },
+  ]
+  data.address.addressRegion = 'Călărași'
   data.currenciesAccepted = 'EUR, RON'
   data.knowsLanguage = 'ro'
-  data.description =
-    'CAT Courier Auto vinde autoturisme și autoutilitare (dube) rulate în Călărași, România. Prețuri afișate fără TVA, contact direct prin telefon și WhatsApp.'
+  data.description = `CAT Courier Auto vinde autoturisme și autoutilitare (dube) second hand din parcul din Călărași, România, pentru clienți din ${SERVICE_AREAS_TEXT}. Vehicule verificate înainte de vânzare; prețuri afișate fără TVA; contact direct prin telefon și WhatsApp.`
 
   return data
 }
@@ -111,6 +116,10 @@ export function faqItems() {
     {
       question: 'Prețurile afișate includ TVA?',
       answer: `Nu. Prețurile sunt afișate fără TVA, iar la acestea se adaugă TVA ${VAT_RATE}%.`,
+    },
+    {
+      question: 'Vindeți și clienților din București, Constanța sau din alte județe?',
+      answer: `Da. Parcul auto este în Călărași, iar vindem clienților din ${SERVICE_AREAS_TEXT}. Programează vizionarea pe WhatsApp sau telefonic, de luni până vineri, 09:00 – 17:00.`,
     },
     {
       question: 'Vehiculele sunt verificate înainte de vânzare?',

@@ -58,6 +58,10 @@ jobs:
           npx surge --project ./dist --domain "$SURGE_DOMAIN"
           npx surge --project ./dist --domain "$SURGE_OLD_DOMAIN"
 
+      - name: Anunță Bing prin IndexNow
+        working-directory: site
+        run: node scripts/indexnow.mjs
+
       - name: Închide sesiunea Surge
         if: always()
         working-directory: site

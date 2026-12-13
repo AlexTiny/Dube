@@ -27,6 +27,7 @@ import { formatKm, formatPrice, formatYear, vehicleName } from '../src/lib/forma
 import {
   ADDRESS,
   OPENING_HOURS,
+  SERVICE_AREAS_TEXT,
   PHONE_PRIMARY_DISPLAY,
   PHONE_SECONDARY_DISPLAY,
   VAT_RATE,
@@ -170,6 +171,7 @@ function llmsTxt(vehicles) {
     '',
     `- Adresă: ${ADDRESS}`,
     `- Program: ${HOURS_TEXT}`,
+    `- Vindem clienților din: ${SERVICE_AREAS_TEXT}`,
     `- Telefon: ${PHONE_PRIMARY_DISPLAY}, ${PHONE_SECONDARY_DISPLAY}`,
     `- WhatsApp: https://wa.me/${WHATSAPP}`,
     `- Site: ${SITE_URL}/`,
@@ -249,13 +251,16 @@ async function writePage(routePath, html) {
 function sitemapXml(entries) {
   const today = new Date().toISOString().slice(0, 10)
   const urls = entries
-    .map(
-      ({ loc, lastmod = today, priority }) =>
-        `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${priority}</priority>\n  </url>`,
-    )
+    .map(({ loc, lastmod = today, priority, images = [] }) => {
+      const imageTags = images
+        .slice(0, 10)
+        .map((src) => `\n    <image:image><image:loc>${escapeHtml(src)}</image:loc></image:image>`)
+        .join('')
+      return `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${priority}</priority>${imageTags}\n  </url>`
+    })
     .join('\n')
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`
 }
 
 async function main() {
@@ -320,6 +325,7 @@ async function main() {
       loc: `${SITE_URL}${vehiclePath(vehicle)}`,
       lastmod: (vehicle.updated_at || vehicle.created_at || '').slice(0, 10) || undefined,
       priority: vehicle.status === 'Vândut' ? '0.3' : '0.8',
+      images: vehicle.images || [],
     })),
     ...LEGAL_PAGES.map((page) => ({ loc: `${SITE_URL}${page.path}`, priority: '0.2' })),
   ]

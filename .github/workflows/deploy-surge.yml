@@ -64,3 +64,7 @@ jobs:
         run: |
           npx --yes surge@latest --project ./dist --domain "$SURGE_DOMAIN"
           npx --yes surge@latest --project ./dist --domain "$SURGE_OLD_DOMAIN"
+
+      - name: Anunță Bing prin IndexNow
+        working-directory: site
+        run: node scripts/indexnow.mjs
