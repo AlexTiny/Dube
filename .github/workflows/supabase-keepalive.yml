@@ -1,0 +1,45 @@
+# Ține proiectul Supabase activ.
+# Pe planul gratuit, Supabase pune proiectul pe pauză după ~7 zile fără activitate,
+# iar site-ul dube.surge.sh nu mai poate încărca vehiculele.
+# Acest workflow face o citire mică din baza de date de 3 ori pe săptămână.
+
+name: Supabase keep-alive
+
+on:
+  schedule:
+    # Luni, miercuri și vineri la 07:17 UTC (09:17 / 10:17 ora României)
+    - cron: '17 7 * * 1,3,5'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write # necesar pentru keepalive-workflow (vezi mai jos)
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    env:
+      # Cheia publishable este publică prin design (apare oricum în codul site-ului).
+      # Dacă vrei, le poți muta în Settings > Secrets and variables > Actions
+      # cu numele SUPABASE_URL și SUPABASE_PUBLISHABLE_KEY; secretele au prioritate.
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://whcodfnhxsannwzqojtf.supabase.co' }}
+      SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_Vwg0DjQX65V2ObzBmRvbXw_9W1hVBUA' }}
+    steps:
+      - name: Citește un vehicul din Supabase
+        run: |
+          status=$(curl -sS -o response.json -w '%{http_code}' \
+            --retry 3 --retry-delay 20 --retry-all-errors \
+            "$SUPABASE_URL/rest/v1/vehicles?select=id&limit=1" \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY")
+          echo "HTTP $status"
+          cat response.json; echo
+          if [ "$status" != "200" ]; then
+            echo "::error::Supabase a răspuns cu HTTP $status. Proiectul poate fi pe pauză: verifică supabase.com/dashboard."
+            exit 1
+          fi
+
+      # GitHub dezactivează workflow-urile programate după 60 de zile fără commit-uri.
+      # Acțiunea aceasta le reactivează automat, fără să facă commit-uri.
+      - name: Păstrează workflow-ul activ pe GitHub
+        uses: gautamkrishnar/keepalive-workflow@v2
