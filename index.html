@@ -2,84 +2,54 @@
 <html lang="ro">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07172f" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
 
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
-
-    <meta
-      name="theme-color"
-      content="#07172f"
-    />
-
-    <meta
-      name="color-scheme"
-      content="light"
-    />
-
-    <title>
-      CAT Courier Auto | Autoturisme & Autoutilitare Călărași
-    </title>
-
+    <title>CAT Courier Auto | Autoturisme & Autoutilitare Călărași</title>
     <meta
       name="description"
       content="CAT Courier Auto - autoturisme și autoutilitare rulate în Călărași. Vezi stocul disponibil, fotografii reale, prețuri și informații despre fiecare vehicul."
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
 
-    <meta
-      name="keywords"
-      content="CAT Courier Auto, autoturisme Călărași, autoutilitare Călărași, mașini second hand Călărași, dube Călărași, vehicule rulate"
-    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CAT Courier Auto" />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:title" content="CAT Courier Auto | Autoturisme & Autoutilitare Călărași" />
+    <meta property="og:description" content="Autoturisme și autoutilitare rulate. Stoc disponibil în Călărași." />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CAT Courier Auto - autoturisme și autoutilitare rulate în Călărași" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CAT Courier Auto | Autoturisme & Autoutilitare Călărași" />
+    <meta name="twitter:description" content="Autoturisme și autoutilitare rulate. Stoc disponibil în Călărași." />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.jpg" />
 
-    <meta
-      name="robots"
-      content="index, follow"
-    />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
+    <link rel="preload" as="image" href="/logo-header.webp" type="image/webp" />
 
-    <meta
-      property="og:type"
-      content="website"
-    />
-
-    <meta
-      property="og:title"
-      content="CAT Courier Auto | Autoturisme & Autoutilitare"
-    />
-
-    <meta
-      property="og:description"
-      content="Autoturisme și autoutilitare rulate. Stoc disponibil în Călărași."
-    />
-
-    <meta
-      property="og:locale"
-      content="ro_RO"
-    />
-
-    <meta
-      name="twitter:card"
-      content="summary"
-    />
-
-    <link
-      rel="icon"
-      type="image/png"
-      href="/cat-courier-simbol-512.png"
-    />
-
-    <link
-      rel="apple-touch-icon"
-      href="/cat-courier-simbol-512.png"
-    />
+    <!--seo-jsonld-->
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root"><!--seo-content--></div>
 
-    <script
-      type="module"
-      src="/src/main.jsx"
-    ></script>
+    <noscript>
+      <p style="padding:24px;font-family:sans-serif">
+        Pentru a vedea stocul complet activează JavaScript sau sună la
+        <a href="tel:+40799600001">+40 799 600 001</a>.
+      </p>
+    </noscript>
+
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
