@@ -69,7 +69,7 @@ function currentPageKey() {
    TIP DISPOZITIV
 ========================================== */
 
-export function getDeviceType() {
+function getDeviceType() {
   const ua =
     navigator.userAgent
       .toLowerCase()
@@ -265,7 +265,7 @@ function sourceFromReferrer() {
   }
 }
 
-export function getTrafficAttribution() {
+function getTrafficAttribution() {
   if (
     attributionCache
   ) {
@@ -695,7 +695,7 @@ export function trackGooglePageView(
    GA4 EVENIMENTE
 ========================================== */
 
-export function trackGoogleEvent(
+function trackGoogleEvent(
   eventName,
   parameters = {},
 ) {

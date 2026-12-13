@@ -25,13 +25,17 @@ Când site-ul trece pe domeniul propriu, schimbă doar `VITE_SITE_URL` și refă
 | `npm run deploy` | build și publicare pe Surge (`dube.surge.sh`) |
 | `npm run lint` | verificare cod |
 
-## Publicare automată
+## Publicare
 
-Workflow-ul `.github/workflows/deploy-surge.yml` publică site-ul pe dube.surge.sh
-la fiecare modificare pe `main` și în fiecare noapte (ca paginile pentru Google,
-`sitemap.xml` și `llms.txt` să conțină stocul actual). Are nevoie de secretele
-`SURGE_LOGIN` și `SURGE_TOKEN` în GitHub. Pentru o publicare imediată după
-modificări în Admin: Actions → „Publicare pe Surge” → Run workflow.
+Workflow-uri GitHub Actions (`.github/workflows/`):
+
+| Workflow | Ce face |
+| --- | --- |
+| `deploy-surge.yml` — „Publicare pe Surge” | publică pe dube.surge.sh la fiecare modificare pe `main` și în fiecare noapte; are nevoie de secretele `SURGE_LOGIN` și `SURGE_TOKEN` |
+| `publicare-cu-aprobare.yml` — „Publicare cu aprobare din browser” | publicare manuală fără cheie: aprobi un link Surge afișat în jurnal |
+| `supabase-keepalive.yml` | citește baza de date de 3 ori pe săptămână, ca Supabase să nu o pună pe pauză |
+
+Notă: pe adresele `*.surge.sh`, Surge ignoră `robots.txt`; regulile pentru roboți se aplică după trecerea pe domeniul propriu.
 
 ## Structură
 
