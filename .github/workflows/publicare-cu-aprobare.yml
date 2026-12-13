@@ -1,0 +1,61 @@
+# Publicare pe dube.surge.sh FĂRĂ cheie salvată: conectarea la Surge se aprobă din browser.
+# Folosire: Actions → „Publicare cu aprobare din browser” → Run workflow.
+# În jurnalul pasului „Conectare la Surge” apare un link și un cod de 4 litere:
+# deschide linkul, conectează-te cu contul Surge, verifică codul și aprobă (ai ~10 minute).
+# Site-ul se publică imediat, apoi sesiunea este închisă (nu rămâne nicio cheie activă).
+
+name: Publicare cu aprobare din browser
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-surge
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SURGE_DOMAIN: dube.surge.sh
+      VITE_SITE_URL: https://dube.surge.sh
+      VITE_SUPABASE_URL: https://whcodfnhxsannwzqojtf.supabase.co
+      VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_Vwg0DjQX65V2ObzBmRvbXw_9W1hVBUA
+      BROWSER: 'false'
+      CI: 'true'
+    steps:
+      - name: Descarcă codul
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 --branch main \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site
+
+      - name: Instalează și construiește
+        working-directory: site
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund surge@latest
+          npm run build
+
+      - name: Conectare la Surge (deschide linkul de mai jos și aprobă)
+        working-directory: site
+        run: |
+          echo "================================================================"
+          echo " Deschide linkul care apare mai jos, conectează-te la Surge"
+          echo " și aprobă dacă vezi același cod de 4 litere."
+          echo "================================================================"
+          timeout 600 npx surge login --browser < /dev/null
+
+      - name: Publică pe dube.surge.sh
+        working-directory: site
+        run: npx surge --project ./dist --domain "$SURGE_DOMAIN"
+
+      - name: Închide sesiunea Surge
+        if: always()
+        working-directory: site
+        run: npx surge logout || true
