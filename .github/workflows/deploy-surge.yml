@@ -1,0 +1,63 @@
+# Publică automat site-ul pe https://dube.surge.sh
+# - la fiecare modificare pe ramura main;
+# - în fiecare noapte, ca paginile pentru Google și llms.txt să conțină stocul actual;
+# - manual, din tab-ul Actions → „Publicare pe Surge” → Run workflow.
+#
+# Necesită în Settings → Secrets and variables → Actions:
+#   SURGE_LOGIN  = adresa de email a contului Surge
+#   SURGE_TOKEN  = rezultatul comenzii `surge token`
+
+name: Publicare pe Surge
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # în fiecare noapte la 03:23 UTC (05:23 / 06:23 ora României)
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-surge
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SURGE_DOMAIN: dube.surge.sh
+      SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
+      SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+      VITE_SITE_URL: https://dube.surge.sh
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://whcodfnhxsannwzqojtf.supabase.co' }}
+      # cheia publishable este publică prin design (apare oricum în codul site-ului)
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_Vwg0DjQX65V2ObzBmRvbXw_9W1hVBUA' }}
+    steps:
+      - name: Verifică datele de publicare
+        run: |
+          if [ -z "$SURGE_LOGIN" ] || [ -z "$SURGE_TOKEN" ]; then
+            echo "::error::Lipsesc secretele SURGE_LOGIN și/sau SURGE_TOKEN (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+
+      - name: Descarcă codul
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME:-main}" \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site
+          echo "Node $(node --version), npm $(npm --version)"
+
+      - name: Instalează și construiește
+        working-directory: site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Publică pe Surge
+        working-directory: site
+        run: npx --yes surge@latest --project ./dist --domain "$SURGE_DOMAIN"

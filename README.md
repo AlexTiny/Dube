@@ -25,10 +25,13 @@ Când site-ul trece pe domeniul propriu, schimbă doar `VITE_SITE_URL` și refă
 | `npm run deploy` | build și publicare pe Surge (`dube.surge.sh`) |
 | `npm run lint` | verificare cod |
 
-**Important:** paginile pentru Google se generează la build. După ce adaugi sau
-modifici vehicule în Admin, rulează din nou `npm run deploy`, ca sitemap-ul și
-paginile vehiculelor să fie la zi. (Site-ul afișează oricum stocul actual, direct
-din Supabase.)
+## Publicare automată
+
+Workflow-ul `.github/workflows/deploy-surge.yml` publică site-ul pe dube.surge.sh
+la fiecare modificare pe `main` și în fiecare noapte (ca paginile pentru Google,
+`sitemap.xml` și `llms.txt` să conțină stocul actual). Are nevoie de secretele
+`SURGE_LOGIN` și `SURGE_TOKEN` în GitHub. Pentru o publicare imediată după
+modificări în Admin: Actions → „Publicare pe Surge” → Run workflow.
 
 ## Structură
 
