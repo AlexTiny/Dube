@@ -4,6 +4,8 @@ import './App.css'
 import { setGoogleAnalyticsEnabled, trackGooglePageView, trackInteraction, trackSiteEvent } from './analytics'
 import { vehicleName } from './lib/format'
 import { migrateLegacyHash, useRoute } from './lib/router'
+import { useCompare } from './lib/compare'
+import { CompareBar, ComparePage } from './components/Compare'
 import { updateSeo } from './lib/seo'
 import { fetchPublicVehicles, readCache } from './lib/vehicles'
 import CookieConsent from './components/CookieConsent'
@@ -89,11 +91,13 @@ function App() {
   const route = useRoute()
   const stock = useStock()
   const [favorites, setFavorites] = useState(readFavorites)
+  const compare = useCompare()
   const [cookiePreferences, setCookiePreferences] = useState(readCookiePreferences)
   const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false)
 
   const vehicles = stock.vehicles
   const favoriteVehicles = vehicles.filter((vehicle) => favorites.includes(vehicle.id))
+  const compareVehicles = compare.ids.map((id) => vehicles.find((vehicle) => vehicle.id === id)).filter(Boolean)
   const selectedVehicle = route.page === 'vehicle' ? vehicles.find((vehicle) => vehicle.slug === route.slug) : null
   const analyticsAllowed = cookiePreferences?.analytics === true
 
@@ -192,7 +196,12 @@ function App() {
               error={stock.error}
               cachedAt={stock.cachedAt}
               onRetry={stock.retry}
+              compare={compare}
             />
+          )}
+
+          {route.page === 'compare' && (
+            <ComparePage vehicles={compareVehicles} onRemove={compare.toggle} onClear={compare.clear} />
           )}
 
           {route.page === 'favorites' && (
@@ -201,6 +210,7 @@ function App() {
               favorites={favorites}
               toggleFavorite={toggleFavorite}
               loading={stock.loading}
+              compare={compare}
             />
           )}
 
@@ -212,6 +222,7 @@ function App() {
               loading={stock.loading}
               error={stock.error}
               onRetry={stock.retry}
+              compare={compare}
             />
           )}
 
@@ -231,6 +242,9 @@ function App() {
         {!isAdmin && (
           <>
             <Footer activeVehicle={selectedVehicle} onCookieSettings={() => setCookieSettingsOpen(true)} />
+            {route.page !== 'compare' && (
+              <CompareBar vehicles={compareVehicles} onRemove={compare.toggle} onClear={compare.clear} notice={compare.notice} />
+            )}
             <MobileContactBar vehicle={selectedVehicle} />
             <CookieConsent
               preferences={cookiePreferences}

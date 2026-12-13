@@ -13,7 +13,7 @@ import { HeartIcon } from '../components/Icons'
 import { Link } from '../components/Links'
 import { VehicleGrid } from '../components/VehicleCard'
 
-export function FavoritesPage({ vehicles, favorites, toggleFavorite, loading }) {
+export function FavoritesPage({ vehicles, favorites, toggleFavorite, loading, compare }) {
   return (
     <section className="favoritesPage">
       <Link to="/" className="backButton">← Înapoi la stoc</Link>
@@ -21,7 +21,7 @@ export function FavoritesPage({ vehicles, favorites, toggleFavorite, loading }) 
       <h1>Vehicule salvate</h1>
 
       {vehicles.length > 0 ? (
-        <VehicleGrid vehicles={vehicles} favorites={favorites} toggleFavorite={toggleFavorite} />
+        <VehicleGrid vehicles={vehicles} favorites={favorites} toggleFavorite={toggleFavorite} compare={compare} />
       ) : loading ? (
         <div className="loadingBox">Se încarcă...</div>
       ) : (
@@ -67,6 +67,9 @@ export function PrivacyPage() {
 
       <h2>Date prelucrate</h2>
       <p>Site-ul public nu conține în prezent un formular prin care să colecteze direct date personale. Dacă alegi să ne contactezi prin telefon sau WhatsApp, putem prelucra datele pe care ni le comunici pentru a răspunde solicitării tale.</p>
+
+      <h2>Formularele de pe site</h2>
+      <p>Formularele de programare a vizionării, cerere de ofertă și alertă de stoc nou nu salvează și nu trimit date către serverele noastre. Ele doar pregătesc un mesaj și deschid aplicația WhatsApp (operată de WhatsApp/Meta). Datele ajung la noi numai dacă alegi să trimiți mesajul, iar atunci le folosim pentru a-ți răspunde și, în cazul alertei de stoc, pentru a te contacta când intră un vehicul potrivit. Poți cere oricând ștergerea conversației.</p>
 
       <h2>Măsurare agregată a traficului</h2>
       <p>Pentru statistica de bază a site-ului folosim un sistem propriu care numără agregat accesările și anumite interacțiuni, precum deschiderea unui vehicul, clickurile pe telefon, WhatsApp, favorite sau navigarea prin fotografii. Acest sistem nu creează un profil individual de vizitator și nu stochează în baza noastră un identificator de utilizator, nume, email sau fingerprint.</p>
@@ -143,7 +146,7 @@ export function CompanyPage() {
   return (
     <LegalLayout eyebrow="CAT COURIER" title="Date companie">
       <div className="companyLegalCard">
-        <img src="/logo-header.webp" alt="CAT Courier" width="640" height="134" loading="lazy" />
+        <img src="/logo-header-light.webp" alt="CAT Courier" width="640" height="134" loading="lazy" />
         <h2>{COMPANY.legalName}</h2>
         <p>CUI: <strong>{COMPANY.cui}</strong></p>
         <p>Nr. Registrul Comerțului: <strong>{COMPANY.registry}</strong></p>

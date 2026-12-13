@@ -22,7 +22,7 @@ export default class ErrorBoundary extends Component {
 
     return (
       <div className="fatalError" role="alert">
-        <img src="/logo-header.webp" alt="CAT Courier" width="320" height="67" />
+        <img src="/logo-header-light.webp" alt="CAT Courier" width="320" height="67" />
         <h1>A apărut o problemă la afișarea paginii.</h1>
         <p>Ne poți contacta direct pentru stoc și informații:</p>
         <div className="fatalErrorActions">

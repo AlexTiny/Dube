@@ -113,9 +113,19 @@ export function faqItems() {
       answer: `Nu. Prețurile sunt afișate fără TVA, iar la acestea se adaugă TVA ${VAT_RATE}%.`,
     },
     {
+      question: 'Vehiculele sunt verificate înainte de vânzare?',
+      answer:
+        'Da. Verificăm kilometrajul și starea tehnică înainte de a pune vehiculul în vânzare, avem istoric de service disponibil, iar la cerere verificăm seria VIN și istoricul de daune.',
+    },
+    {
+      question: 'Pot primi o alertă când intră în stoc vehiculul pe care îl caut?',
+      answer:
+        'Da. Pe site, la „Alertă stoc nou”, ne spui ce cauți și bugetul, iar cererea ajunge la noi pe WhatsApp. Te contactăm când intră un vehicul potrivit.',
+    },
+    {
       question: 'Pot vedea vehiculul înainte de cumpărare?',
       answer:
-        'Da, vehiculele pot fi văzute la parcul din Călărași, în timpul programului. Disponibilitatea se confirmă telefonic înainte de deplasare.',
+        'Da, vehiculele pot fi văzute la parcul din Călărași, în timpul programului. Poți programa vizionarea din pagina vehiculului (mesajul ajunge la noi pe WhatsApp) sau telefonic.',
     },
     {
       question: 'Oferiți garanție?',

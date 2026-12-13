@@ -14,6 +14,7 @@ function parsePath(pathname) {
   }
 
   if (path === '/favorite') return { page: 'favorites' }
+  if (path === '/comparare') return { page: 'compare' }
   if (path === '/admin') return { page: 'admin' }
   if (path === '/legal/confidentialitate') return { page: 'privacy' }
   if (path === '/legal/cookies') return { page: 'cookies' }

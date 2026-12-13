@@ -43,7 +43,7 @@ export default function Header({ favoriteCount, activeVehicle }) {
     <header className={`header ${menuOpen ? 'menuOpen' : ''}`}>
       <Link to="/" className="brandButton" aria-label="CAT Courier Auto - pagina principală" onNavigate={() => setMenuOpen(false)}>
         <img
-          src="/logo-header.webp"
+          src="/logo-header-light.webp"
           alt="CAT Courier"
           className="headerLogo"
           width="640"

@@ -6,18 +6,20 @@ import {
   formatPrice,
   formatYear,
   vehicleAnalyticsData,
-  vehicleName,
   vehicleTypeLabel,
 } from '../lib/format'
 import { trackInteraction } from '../analytics'
 import Gallery from '../components/Gallery'
 import { CheckIcon } from '../components/Icons'
-import { Link, PhoneLink, WhatsappLink } from '../components/Links'
+import { Link, PhoneLink } from '../components/Links'
 import StockNotice from '../components/StockNotice'
+import RequestForm from '../components/RequestForm'
+import { CompareButton } from '../components/Compare'
+import { VerificationBox } from '../components/Verification'
 
 const PENDING = 'În curs de actualizare'
 
-export default function VehiclePage({ vehicle, favorites, toggleFavorite, loading, error, onRetry }) {
+export default function VehiclePage({ vehicle, favorites, toggleFavorite, loading, error, onRetry, compare }) {
   useEffect(() => {
     if (!vehicle) return
     trackInteraction('vehicle_view', vehicleAnalyticsData(vehicle, 'vehicle_page'))
@@ -60,7 +62,6 @@ export default function VehiclePage({ vehicle, favorites, toggleFavorite, loadin
 
   const features = vehicle.features || []
   const analytics = vehicleAnalyticsData(vehicle, 'vehicle_page')
-  const message = `Bună ziua! Sunt interesat de ${vehicleName(vehicle)}${vehicle.vin ? `, VIN ${vehicle.vin}` : ''}.`
 
   return (
     <article className="vehiclePage">
@@ -78,7 +79,10 @@ export default function VehiclePage({ vehicle, favorites, toggleFavorite, loadin
           </div>
         </div>
 
-        <div className="vehiclePriceBox"><small>Preț</small><strong>{formatPrice(vehicle)}</strong></div>
+        <div className="vehicleTopSide">
+          <div className="vehiclePriceBox"><small>Preț</small><strong>{formatPrice(vehicle)}</strong></div>
+          {compare && <CompareButton vehicle={vehicle} selected={compare.ids.includes(vehicle.id)} onToggle={compare.toggle} className="compareToggle compareToggleLarge" />}
+        </div>
       </header>
 
       <Gallery
@@ -91,14 +95,14 @@ export default function VehiclePage({ vehicle, favorites, toggleFavorite, loadin
       <div className="vehicleContent">
         <aside className="contactCard" aria-label="Contact pentru acest vehicul">
           <span className="sectionLabel">CAT COURIER AUTO</span>
-          <h2>Cere toate detaliile</h2>
-          <p>Fotografii suplimentare, informații și programarea unei vizionări.</p>
-          <div className="contactPrice"><small>Preț</small><strong>{formatPrice(vehicle)}</strong></div>
+          <h2>Programează o vizionare</h2>
+          <p>Sau cere o ofertă. Răspundem de luni până vineri, 09:00 – 17:00.</p>
+
+          <RequestForm vehicle={vehicle} compact />
+
+          <div className="contactDivider"><span>sau sună direct</span></div>
 
           <PhoneLink className="btn btnPrimary btnBlock" analytics={{ ...analytics, location: 'vehicle_contact_primary' }} />
-          <WhatsappLink className="btn btnWhatsapp btnBlock" message={message} analytics={{ ...analytics, location: 'vehicle_contact' }}>
-            Scrie pe WhatsApp
-          </WhatsappLink>
           <PhoneLink
             className="btn btnGhost btnBlock"
             phone={PHONE_SECONDARY}
@@ -142,6 +146,8 @@ export default function VehiclePage({ vehicle, favorites, toggleFavorite, loadin
               </ul>
             </section>
           )}
+
+          <VerificationBox />
 
           <WarrantyNotice />
         </div>
