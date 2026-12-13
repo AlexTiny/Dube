@@ -42,35 +42,23 @@ function normalizeValue(
 }
 
 function currentPageKey() {
-  const hash =
-    window.location.hash ||
-    '#/'
+  const path =
+    window.location.pathname ||
+    '/'
 
-  if (
-    hash.startsWith(
-      '#/duba/',
-    )
-  ) {
+  if (path.startsWith('/duba/')) {
     return 'vehicle'
   }
 
-  if (
-    hash === '#/favorite'
-  ) {
+  if (path === '/favorite') {
     return 'favorites'
   }
 
-  if (
-    hash === '#/admin'
-  ) {
+  if (path === '/admin') {
     return 'admin'
   }
 
-  if (
-    hash.startsWith(
-      '#/legal/',
-    )
-  ) {
+  if (path.startsWith('/legal/')) {
     return 'legal'
   }
 

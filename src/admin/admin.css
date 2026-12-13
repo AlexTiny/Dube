@@ -1,0 +1,846 @@
+/* Stiluri pentru zona de administrare (încărcate doar la /admin) */
+
+.adminLoginPage {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 40px 16px;
+  display: grid;
+  place-items: center;
+}
+
+.adminLoginCard {
+  width: min(460px, 100%);
+  padding: 36px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.adminLoginLogo {
+  width: 180px;
+  height: auto;
+  margin-bottom: 26px;
+}
+
+.adminLoginCard h1 {
+  margin: 8px 0 24px;
+  font-size: 40px;
+  letter-spacing: -0.04em;
+}
+
+.adminLoginForm {
+  display: grid;
+  gap: 16px;
+}
+
+.adminLoginForm label,
+.adminField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adminLoginForm label span,
+.adminField > span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.adminLoginForm input,
+.adminField input,
+.adminField select,
+.adminField textarea,
+.adminSearch {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fafbfc;
+  font-size: 16px;
+}
+
+.adminLoginForm input:focus,
+.adminField input:focus,
+.adminField select:focus,
+.adminField textarea:focus,
+.adminSearch:focus {
+  border-color: var(--orange);
+  outline: 3px solid rgba(242, 103, 34, 0.2);
+  outline-offset: 0;
+}
+
+.adminLoginForm > button,
+.addVehicleButton,
+.saveAdminButton {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--orange-strong);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.formError,
+.adminError {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.adminSuccess {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.adminDenied,
+.adminPage {
+  width: var(--container);
+  margin: 40px auto 100px;
+}
+
+.adminTop {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.adminTop h1 {
+  margin: 6px 0 4px;
+  font-size: clamp(36px, 5vw, 56px);
+  letter-spacing: -0.04em;
+}
+
+.adminTop p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.adminTopActions {
+  display: flex;
+  gap: 8px;
+}
+
+.adminTopActions > * {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.adminSiteButton {
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.adminLogoutButton {
+  background: var(--navy-800);
+  color: #fff;
+}
+
+.adminStats {
+  margin: 22px 0 28px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.adminStats > div {
+  min-width: 0;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.adminStats span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.adminStats strong {
+  font-size: 32px;
+  letter-spacing: -0.03em;
+}
+
+.adminSectionHeader {
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.adminSectionHeader h2 {
+  margin: 4px 0 0;
+  font-size: 36px;
+  letter-spacing: -0.03em;
+}
+
+.adminListTools {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 420px;
+  justify-content: flex-end;
+}
+
+.adminSearch {
+  max-width: 320px;
+  background: var(--surface);
+}
+
+.adminVehicleList {
+  display: grid;
+  gap: 10px;
+}
+
+.adminEmpty {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+}
+
+.adminVehicle {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.adminVehicleImage {
+  width: 120px;
+  height: 80px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--soft);
+  color: var(--muted-2);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.adminVehicleImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adminVehicleInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.adminVehicleInfo strong {
+  font-size: 17px;
+}
+
+.adminVehicleInfo > span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.adminVehicleBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.vehicleTypeMiniBadge,
+.publishedBadge,
+.draftBadge,
+.photoCountBadge {
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.vehicleTypeMiniBadge {
+  background: var(--navy-800);
+  color: #fff;
+}
+
+.publishedBadge {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.draftBadge {
+  background: var(--sold-bg);
+  color: var(--sold-text);
+}
+
+.photoCountBadge {
+  background: var(--soft);
+  color: var(--muted);
+}
+
+.adminVehicleActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+
+.adminVehicleActions > button,
+.adminViewLink {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--soft);
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .adminVehicleActions > button:hover,
+  .adminViewLink:hover {
+    background: #e2e6ec;
+  }
+}
+
+.deleteButton {
+  color: var(--danger-text);
+}
+
+.adminStatusSelect select {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 800;
+  background: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.adminStatusSelect {
+  border-radius: var(--radius-sm);
+}
+
+.adminStatsToggle {
+  margin: 28px 0 0;
+}
+
+/* Formular */
+.adminVehicleForm {
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.adminFormHeader {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--soft);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.adminFormHeader h2 {
+  margin: 6px 0 0;
+  font-size: 36px;
+  letter-spacing: -0.03em;
+}
+
+.cancelAdminButton,
+.secondaryAdminButton {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--soft);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.formSection {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--soft);
+}
+
+.formSection h3 {
+  margin: 0 0 16px;
+}
+
+.adminFormGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.adminField.full {
+  margin-top: 12px;
+}
+
+.adminField textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.choiceCustom {
+  display: flex;
+  gap: 6px;
+}
+
+.choiceCustom button {
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--soft);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.uploadBox {
+  min-height: 140px;
+  padding: 20px;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-md);
+  background: #fafbfc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.uploadBox strong {
+  color: var(--orange-text);
+  font-size: 17px;
+}
+
+.uploadBox span {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.uploadBox input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.uploadBox:focus-within {
+  border-color: var(--orange);
+}
+
+.adminImages {
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.adminImage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--soft);
+}
+
+.adminImage > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adminImageControls {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: flex;
+  gap: 4px;
+}
+
+.adminImageControls button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.adminImageControls .removeImageButton {
+  background: var(--navy-800);
+  color: #fff;
+}
+
+.mainPhotoBadge {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: var(--orange-strong);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.newPhotoBadge {
+  background: var(--navy-800);
+}
+
+.selectedFiles {
+  margin: 12px 0 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--soft);
+  font-size: 14px;
+}
+
+.publishSection {
+  border-bottom: 0;
+}
+
+.publishSwitch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.publishSwitch input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--orange-strong);
+}
+
+.publishSwitch div {
+  display: flex;
+  flex-direction: column;
+}
+
+.publishSwitch span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.adminFormActions {
+  position: sticky;
+  bottom: 0;
+  padding: 14px 0 calc(4px + var(--safe-bottom));
+  background: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.adminProgress {
+  margin-right: auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Statistici */
+.analyticsPanel {
+  margin: 20px 0 30px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--navy-800);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.analyticsPanel .sectionLabel {
+  color: var(--orange);
+}
+
+.analyticsTop {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.analyticsTop h2 {
+  margin: 4px 0 0;
+}
+
+.analyticsRange {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.analyticsRange button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.analyticsRange button.active {
+  border-color: var(--orange-strong);
+  background: var(--orange-strong);
+}
+
+.analyticsKpis {
+  margin-bottom: 22px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.analyticsKpi {
+  min-height: 96px;
+  padding: 15px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.analyticsKpi span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--on-dark-muted);
+  font-size: 13px;
+}
+
+.analyticsKpi strong {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.analyticsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 18px;
+}
+
+.analyticsSide {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.analyticsCard {
+  padding: 18px;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.analyticsCard h3 {
+  margin: 0 0 14px;
+}
+
+.analyticsTableWrap {
+  overflow-x: auto;
+}
+
+.analyticsTable {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+.analyticsTable th,
+.analyticsTable td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--soft);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.analyticsTable th:first-child,
+.analyticsTable td:first-child {
+  text-align: left;
+}
+
+.analyticsTable th {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.analyticsVehicleName {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.analyticsVehicleName small {
+  color: var(--muted-2);
+  font-size: 12px;
+}
+
+.interestBadge {
+  min-width: 52px;
+  padding: 5px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--orange-soft);
+  color: var(--orange-text);
+  display: inline-flex;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.analyticsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.analyticsListRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.analyticsBarTrack {
+  height: 7px;
+  margin-top: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--soft);
+  overflow: hidden;
+}
+
+.analyticsBarFill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--orange);
+}
+
+.analyticsMuted {
+  color: var(--muted-2);
+  font-size: 14px;
+}
+
+.analyticsPanel > .analyticsTop .analyticsMuted {
+  color: var(--on-dark-muted);
+}
+
+.analyticsError {
+  margin-bottom: 12px;
+  color: #ffd3c2;
+}
+
+@media (max-width: 1100px) {
+  .adminStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .adminFormGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analyticsKpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .analyticsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .adminTop {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .adminStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adminListTools {
+    flex-direction: column;
+  }
+
+  .adminSearch {
+    max-width: none;
+  }
+
+  .adminVehicle {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .adminVehicleImage {
+    width: 88px;
+    height: 66px;
+  }
+
+  .adminVehicleActions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .adminVehicleForm {
+    padding: 20px 16px;
+  }
+
+  .adminFormHeader h2 {
+    font-size: 28px;
+  }
+
+  .adminFormGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .analyticsPanel {
+    padding: 16px;
+  }
+
+  .analyticsTop {
+    flex-direction: column;
+  }
+
+  .analyticsKpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.adminHint {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
