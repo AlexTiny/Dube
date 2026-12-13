@@ -52,7 +52,7 @@ export const OPENING_HOURS = [
  */
 const env = import.meta.env || {}
 
-export const SITE_URL = (env.VITE_SITE_URL || 'https://dube.surge.sh').replace(/\/+$/, '')
+export const SITE_URL = (env.VITE_SITE_URL || 'https://dube.catcourier.ro').replace(/\/+$/, '')
 
 export const SUPABASE_URL = env.VITE_SUPABASE_URL || ''
 export const SUPABASE_KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY || ''
