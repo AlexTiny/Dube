@@ -3270,3 +3270,30 @@ section[id] {
     flex: 1;
   }
 }
+
+.serviceAreas {
+  margin: 4px 0 18px;
+}
+
+.serviceAreas > span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.serviceAreas ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.serviceAreas li {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--soft);
+  font-size: 14px;
+  font-weight: 700;
+}

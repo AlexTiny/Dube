@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ADDRESS, MAP_URL, OPENING_HOURS, PHONE_SECONDARY, PHONE_SECONDARY_DISPLAY, SAL_URL } from '../lib/config'
+import { ADDRESS, MAP_URL, OPENING_HOURS, PHONE_SECONDARY, PHONE_SECONDARY_DISPLAY, SAL_URL, SERVICE_AREAS } from '../lib/config'
 import { getTwoHourBucket, getVisitorSeed, recommendedScore, statusPriority } from '../lib/format'
 import { trackInteraction } from '../analytics'
 import { CheckIcon, ClockIcon, MapPinIcon } from '../components/Icons'
@@ -135,7 +135,7 @@ export default function HomePage({ vehicles, favorites, toggleFavorite, loading,
         <div className="heroContent">
           <span className="heroEyebrow">CAT COURIER AUTO · CĂLĂRAȘI</span>
           <h1>Autoturisme și autoutilitare <span>rulate, gata de drum.</span></h1>
-          <p>Informații clare, fotografii reale și contact direct cu noi. Vino să vezi vehiculele în parcul din Călărași.</p>
+          <p>Dube și autoutilitare second hand, verificate înainte de vânzare. Parc auto în Călărași, pentru clienți din București, Ilfov, Ialomița, Constanța, Giurgiu și toată țara.</p>
 
           <div className="heroActions">
             <a href="#stoc" className="btn btnPrimary btnLarge" onClick={(event) => {
@@ -349,6 +349,13 @@ function LocationSection() {
             ))}
           </ul>
         )}
+        <div className="serviceAreas">
+          <span>Vindem clienților din:</span>
+          <ul>
+            {SERVICE_AREAS.map((area) => <li key={area.name}>{area.name}</li>)}
+            <li>toată România</li>
+          </ul>
+        </div>
         <a
           href={MAP_URL}
           target="_blank"

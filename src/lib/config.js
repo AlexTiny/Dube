@@ -35,6 +35,17 @@ export const ANPC_URL = 'https://anpc.ro/'
  *   { days: 'Sâmbătă', hours: '09:00 – 13:00', schema: 'Sa 09:00-13:00' },
  * ]
  */
+/* Zonele în care vindem (pentru Google și asistenții AI) */
+export const SERVICE_AREAS = [
+  { name: 'Călărași', type: 'AdministrativeArea', label: 'județul Călărași' },
+  { name: 'București', type: 'City', label: 'București' },
+  { name: 'Ilfov', type: 'AdministrativeArea', label: 'județul Ilfov' },
+  { name: 'Ialomița', type: 'AdministrativeArea', label: 'județul Ialomița' },
+  { name: 'Constanța', type: 'AdministrativeArea', label: 'județul Constanța' },
+  { name: 'Giurgiu', type: 'AdministrativeArea', label: 'județul Giurgiu' },
+]
+export const SERVICE_AREAS_TEXT = 'Călărași, București, Ilfov, Ialomița, Constanța, Giurgiu și din toată România'
+
 export const OPENING_HOURS = [
   {
     days: 'Luni – Vineri',
