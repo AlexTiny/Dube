@@ -1,5 +1,5 @@
 const GA_MEASUREMENT_ID =
-  'G-H9YFFHJ6XH'
+  'G-GMM35K7W86'
 
 const SUPABASE_URL =
   import.meta.env
